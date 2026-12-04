@@ -90,6 +90,21 @@ It outputs:
 _NOTE_: This requires the initial file to be lexicographically sorted,
 as `rlookup` uses binary search for reverse lookups.
 
+## Supported tokenizers
+
+You can select the tokenizer via `--tokenizer`:
+
+- `english` (default): segments text on ASCII letters and digits.
+- `whitespace`: splits tokens on whitespace boundaries.
+- `international` (requires [ICU](requirements.html#system-dependencies) at
+  build time): segments text using ICU's Unicode word boundary rules,
+  supporting CJK and other non-space-delimited scripts as well as
+  non-ASCII characters.
+
+Note that when ICU is enabled at build time, the `lowercase` token
+filter also performs Unicode-aware case folding rather than ASCII-only
+lowercasing.
+
 ## Supported stemmers
 
 * [Porter2](https://snowballstem.org/algorithms/english/stemmer.html)
