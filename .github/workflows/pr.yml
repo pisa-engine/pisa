@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-22.04
     strategy:
       matrix:
-        compiler: [gcc14, clang19]
+        compiler: [gcc14, clang19, gcc-icu]
 
     steps:
     - uses: actions/checkout@v6
