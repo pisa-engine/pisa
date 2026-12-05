@@ -225,6 +225,7 @@ However, several dependencies still need to be manually provided:</p>
 <li><code>CMake &gt;= 3.0</code></li>
 <li><code>autoconf</code>,  <code>automake</code>, <code>libtool</code>, and <code>m4</code> (for building <code>gumbo-parser</code>)</li>
 <li>OpenMP (optional)</li>
+<li>ICU (optional, enables support for Unicode via <code>-DPISA_ENABLE_ICU=ON|OFF</code>; enabled automatically when found)</li>
 </ul>
 <p>You can opt in to use some system dependencies instead of those in git
 submodules:</p>
@@ -413,6 +414,19 @@ file, <code>example.terms</code>:</p>
 </code></pre>
 <p><em>NOTE</em>: This requires the initial file to be lexicographically sorted,
 as <code>rlookup</code> uses binary search for reverse lookups.</p>
+<h2 id="supported-tokenizers"><a class="header" href="#supported-tokenizers">Supported tokenizers</a></h2>
+<p>You can select the tokenizer via <code>--tokenizer</code>:</p>
+<ul>
+<li><code>english</code> (default): segments text on ASCII letters and digits.</li>
+<li><code>whitespace</code>: splits tokens on whitespace boundaries.</li>
+<li><code>international</code> (requires <a href="guide/requirements.html#system-dependencies">ICU</a> at
+build time): segments text using ICU's Unicode word boundary rules,
+supporting CJK and other non-space-delimited scripts as well as
+non-ASCII characters.</li>
+</ul>
+<p>Note that when ICU is enabled at build time, the <code>lowercase</code> token
+filter also performs Unicode-aware case folding rather than ASCII-only
+lowercasing.</p>
 <h2 id="supported-stemmers"><a class="header" href="#supported-stemmers">Supported stemmers</a></h2>
 <ul>
 <li><a href="https://snowballstem.org/algorithms/english/stemmer.html">Porter2</a></li>

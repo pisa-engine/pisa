@@ -29,6 +29,7 @@ However, several dependencies still need to be manually provided:
 - `CMake >= 3.0`
 - `autoconf`,  `automake`, `libtool`, and `m4` (for building `gumbo-parser`)
 - OpenMP (optional)
+- ICU (optional, enables support for Unicode via `-DPISA_ENABLE_ICU=ON|OFF`; enabled automatically when found)
 
 You can opt in to use some system dependencies instead of those in git
 submodules:
