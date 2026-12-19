@@ -264,6 +264,10 @@ have been excluded. This may be useful if you have mostly accurate
 threshold estimates, but still need the safety: even though some queries
 will be slower, most will be much faster, thus improving overall
 throughput and average latency.</p>
+<p>When no thresholds file is provided, the initial threshold is zero for every
+query, so the JSON summary reports <code>"safe": true</code> even if <code>--safe</code> is not
+passed. The <code>--safe</code> flag is only needed with a thresholds file when you want
+the corrective rerun for queries that return fewer than <code>k</code> results.</p>
 
                     </main>
 
